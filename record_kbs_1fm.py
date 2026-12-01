@@ -1,6 +1,7 @@
 import time
 import subprocess
 import os
+import shutil
 import argparse
 from datetime import datetime
 from selenium import webdriver
@@ -135,9 +136,18 @@ try:
     duration_seconds = args.duration  # Get duration from command line argument
     print(f"Starting recording to {output_file} for {duration_seconds/3600:.1f} hours...")
 
-    ffmpeg_bin_path = os.path.abspath(os.path.expanduser(args.ffmpeg))
+    # Find ffmpeg in PATH, or use the provided path if it's an absolute path
+    if os.path.isabs(args.ffmpeg) or os.path.sep in args.ffmpeg:
+        # It's already a path, use it as-is
+        ffmpeg_bin_path = os.path.abspath(os.path.expanduser(args.ffmpeg))
+    else:
+        # It's a command name, find it in PATH
+        ffmpeg_bin_path = shutil.which(args.ffmpeg)
+        if ffmpeg_bin_path is None:
+            raise FileNotFoundError(f"ffmpeg executable '{args.ffmpeg}' not found in PATH")
+    
     ffmpeg_cmd = [
-        f'{ffmpeg_bin_path}',
+        ffmpeg_bin_path,
         "-loglevel", "warning",  # Reduce output verbosity
         "-i", stream_url,
         "-ac", "1",         # Mono

@@ -1,0 +1,10 @@
+{
+  "kbs1fm": {
+    "label": "KBS 1FM (Classic FM)",
+    "name": "kbs_1fm",
+    "type": "kbs_page",
+    "urls": [
+      "https://onair.kbs.co.kr/index.html?sname=onair&stype=live&ch_code=24&ch_type=radioList&bora=off&chat=off"
+    ]
+  }
+}

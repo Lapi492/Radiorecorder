@@ -219,3 +219,8 @@ recordings/
 # Do not include credentials and tokens 
 credentials.json
 token.pickle
+# Do not track cron logs
+logs/
+
+# Personal channel list (not shared)
+channels.local.json
